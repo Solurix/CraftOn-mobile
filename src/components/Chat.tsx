@@ -5,6 +5,7 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { Button, Card, Field, Loading, Row, Txt } from "./ui";
+import { QuickReplies } from "@/components/QuickReplies";
 import { useToast } from "./Toast";
 import { useAuth } from "@/lib/auth/context";
 import { useAsync } from "@/lib/useAsync";
@@ -21,8 +22,6 @@ export function Chat({ matchingId }: { matchingId: string }) {
   const { data, loading, reload } = useAsync(() => api.messages(matchingId), [api, matchingId]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-
-  const quickReplies = [t("chat.quickOnMyWay"), t("chat.quickRunningLate"), t("chat.quickArrived")];
 
   async function send(body: string) {
     if (!body.trim()) return;
@@ -89,11 +88,9 @@ export function Chat({ matchingId }: { matchingId: string }) {
         </View>
       )}
 
-      <Row style={{ flexWrap: "wrap", marginBottom: spacing.sm }}>
-        {quickReplies.map((q) => (
-          <Button key={q} title={q} variant="secondary" onPress={() => setText(q)} />
-        ))}
-      </Row>
+      <View style={{ marginBottom: spacing.sm }}>
+        <QuickReplies currentText={text} onPick={setText} />
+      </View>
 
       <Row>
         <View style={{ flex: 1 }}>

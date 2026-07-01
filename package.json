@@ -20,7 +20,11 @@
     "transform": {
       "^.+\\.[jt]sx?$": [
         "babel-jest",
-        { "presets": ["babel-preset-expo"] }
+        {
+          "presets": [
+            "babel-preset-expo"
+          ]
+        }
       ]
     },
     "moduleNameMapper": {
@@ -38,6 +42,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/netinfo": "11.4.1",
     "babel-preset-expo": "~54.0.10",
     "expo": "~54.0.0",
     "expo-constants": "~18.0.13",

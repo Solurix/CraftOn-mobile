@@ -101,11 +101,13 @@ export function Txt({
   variant = "body",
   style,
   numberOfLines,
+  onPress,
 }: {
   children: ReactNode;
   variant?: TextVariant;
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
+  onPress?: () => void;
 }) {
   const { colors } = useTheme();
   const map: Record<TextVariant, TextStyle> = {
@@ -117,7 +119,7 @@ export function Txt({
     label: { fontSize: 13, fontWeight: "600", color: colors.textMuted },
   };
   return (
-    <Text numberOfLines={numberOfLines} style={[map[variant], style]}>
+    <Text numberOfLines={numberOfLines} onPress={onPress} style={[map[variant], style]}>
       {children}
     </Text>
   );

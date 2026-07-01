@@ -3,7 +3,7 @@
 // and a review form once completed. Action gating mirrors the web app.
 import { useState } from "react";
 import { Alert, View } from "react-native";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 
 import {
   Button,
@@ -55,17 +55,32 @@ export default function MatchingDetailScreen() {
 
 function Summary({ matching: m, role }: { matching: Matching; role: string }) {
   const t = useT();
+  const router = useRouter();
   const { colors } = useTheme();
   const [showTerms, setShowTerms] = useState(false);
   const counterparty =
     role === "contractor" ? m.worker_display_name : m.contractor_company_name;
+  const counterpartyHref =
+    role === "contractor" && m.worker_id
+      ? `/workers/${m.worker_id}`
+      : role === "worker" && m.contractor_id
+        ? `/contractors/${m.contractor_id}`
+        : null;
   return (
     <Card>
       <Row style={{ justifyContent: "space-between", marginBottom: spacing.sm }}>
         <Txt variant="h2">{t("matchings.detailTitle")}</Txt>
         <StatusBadge status={m.status} />
       </Row>
-      {counterparty ? <Txt variant="muted" style={{ marginBottom: spacing.sm }}>{counterparty}</Txt> : null}
+      {counterparty ? (
+        <Txt
+          variant="muted"
+          style={{ marginBottom: spacing.sm, color: counterpartyHref ? colors.accent : undefined }}
+          onPress={counterpartyHref ? () => router.push(counterpartyHref) : undefined}
+        >
+          {counterparty}
+        </Txt>
+      ) : null}
       <Divider />
       <SummaryRow label={t("matchings.contractType")} value={m.contract_type} />
       <SummaryRow label={t("matchings.wage")} value={formatYen(m.daily_wage)} />
